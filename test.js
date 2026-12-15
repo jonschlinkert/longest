@@ -31,6 +31,13 @@ describe('longest', function() {
     assert.equal(longest(['a', 'abcde', null, undefined, 'abc']), 'abcde');
   });
 
+  it('should skip over leading sparse elements', function() {
+    assert.equal(longest([null, 'abcde', 'abc']), 'abcde');
+    assert.equal(longest([undefined, null, 'abc']), 'abc');
+    assert.equal(longest([null, undefined]), undefined);
+    assert.equal(longest([null, '']), '');
+  });
+
   it('should skip over elements that do not have a .length property', function() {
     assert.equal(longest(['a', 'abcde', {}, 'abc']), 'abcde');
   });
