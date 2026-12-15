@@ -17,13 +17,9 @@ module.exports = function(arr) {
     return undefined;
   }
 
-  var val = arr[0];
-  if (typeof val === 'number') {
-    val = String(val);
-  }
-
-  var longest = val.length;
-  var idx = 0;
+  var val;
+  var longest = 0;
+  var idx = -1;
 
   while (++idx < len) {
     var ele = arr[idx];
@@ -40,7 +36,7 @@ module.exports = function(arr) {
       continue;
     }
 
-    if (elen > longest) {
+    if (val === undefined || elen > longest) {
       longest = elen;
       val = ele;
     }
